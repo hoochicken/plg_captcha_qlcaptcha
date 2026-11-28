@@ -1,5 +1,28 @@
 {
-  "require": {
-    "ext-gd": "*"
-  }
+    "name": "hoochicken/plg_captcha_qlcaptcha",
+    "description": "Joomla captcha plugin: image captcha with random characters or a small calculation",
+    "type": "joomla-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "ext-gd": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^11.5",
+        "rector/rector": "^2.4"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hoochicken\\Plugin\\Captcha\\Qlcaptcha\\": "src/",
+            "Hoochicken\\Plugin\\Captcha\\Qlcaptcha\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff"
+    },
+    "config": {
+        "sort-packages": true
+    }
 }

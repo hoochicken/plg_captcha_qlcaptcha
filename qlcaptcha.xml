@@ -1,32 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="1.2.0" type="plugin" group="captcha" method="upgrade">
-	<name>PLG_CAPTCHA_QLCAPTCHA</name>
-	<version>2.0.0</version>
-	<creationDate>2026-07-03</creationDate>
-	<author>Mareike Riegel</author>
-	<authorEmail>info@ql.de</authorEmail>
-	<authorUrl>ql.de</authorUrl>
-	<copyright>Copyright (C) 2025 ql.de. All rights reserved.</copyright>
-	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-	<description>PLG_CAPTCHA_QLCAPTCHA_DESC</description>
-	<updateservers>
+<extension type="plugin" group="captcha" method="upgrade">
+    <name>PLG_CAPTCHA_QLCAPTCHA</name>
+    <version>3.0.0</version>
+    <creationDate>2026-11-28</creationDate>
+    <author>Mareike Riegel</author>
+    <authorEmail>info@ql.de</authorEmail>
+    <authorUrl>https://ql.de/</authorUrl>
+    <copyright>Copyright (C) 2026 ql.de. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>PLG_CAPTCHA_QLCAPTCHA_DESC</description>
+    <namespace path="src">Hoochicken\Plugin\Captcha\Qlcaptcha</namespace>
+    <updateservers>
         <server type="extension" priority="1" name="qlcaptcha - Updates">https://raw.githubusercontent.com/hoochicken/plg_captcha_qlcaptcha/main/_jupdate/plg_captcha_qlcaptcha.xml</server>
     </updateservers>
-	<files>
-		<filename plugin="qlcaptcha">qlcaptcha.php</filename>
-        <folder plugin="qlcaptcha">fonts</folder>
-        <folder plugin="qlcaptcha">language</folder>
-        <folder plugin="qlcaptcha">php</folder>
-	</files>
+    <files>
+        <folder plugin="qlcaptcha">services</folder>
+        <folder>src</folder>
+        <folder>fonts</folder>
+        <folder>language</folder>
+    </files>
     <languages>
-        <language tag="en-GB">language/en-GB/en-GB.plg_captcha_qlcaptcha.ini</language>
-        <language tag="en-GB">language/en-GB/en-GB.plg_captcha_qlcaptcha.sys.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.plg_captcha_qlcaptcha.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.plg_captcha_qlcaptcha.sys.ini</language>
+        <language tag="en-GB">language/en-GB/plg_captcha_qlcaptcha.ini</language>
+        <language tag="en-GB">language/en-GB/plg_captcha_qlcaptcha.sys.ini</language>
+        <language tag="de-DE">language/de-DE/plg_captcha_qlcaptcha.ini</language>
+        <language tag="de-DE">language/de-DE/plg_captcha_qlcaptcha.sys.ini</language>
     </languages>
     <config>
-	<fields name="params">
-		<fieldset name="basic">
+        <fields name="params">
+        <fieldset name="basic">
+            <field
+                    name="captcha"
+                    type="list"
+                    default="1"
+                    filter="integer"
+                    validate="options"
+                    label="PLG_CAPTCHA_QLCAPTCHA_TYPE_LABEL"
+                    description="PLG_CAPTCHA_QLCAPTCHA_TYPE_DESC">
+                <option value="1">PLG_CAPTCHA_QLCAPTCHA_TYPESIMPLEX</option>
+                <option value="2">PLG_CAPTCHA_QLCAPTCHA_TYPECALCULATOR</option>
+            </field>
             <field
                     name="captchadesc"
                     type="text"
@@ -37,44 +49,48 @@
             <field
                     name="captchaLabelswithin"
                     type="radio"
-                    class="btn-group"
+                    layout="joomla.form.field.radio.switcher"
                     default="0"
                     label="PLG_CAPTCHA_QLCAPTCHA_LABELSWITHIN_LABEL"
                     description="PLG_CAPTCHA_QLCAPTCHA_LABELSWITHIN_DESC">
-                <option value="1">JYES</option>
                 <option value="0">JNO</option>
+                <option value="1">JYES</option>
             </field>
             <field
                     name="captcha_intTextLenght"
-                    type="text"
-                    size="70"
+                    type="number"
+                    min="1"
+                    max="12"
+                    filter="integer"
                     default="4"
                     label="PLG_CAPTCHA_QLCAPTCHA_INTTEXTLENGTH_LABEL"
                     description="PLG_CAPTCHA_QLCAPTCHA_INTTEXTLENGTH_DESC">
             </field>
-		</fieldset>
-		<fieldset name="styles">
-
+        </fieldset>
+        <fieldset name="styles">
             <field
                     name="captcha_intFontSize"
-                    type="text"
-                    size="70"
+                    type="number"
+                    min="1"
+                    filter="integer"
                     default="26"
                     label="PLG_CAPTCHA_QLCAPTCHA_INTFONTSIZE_LABEL"
                     description="PLG_CAPTCHA_QLCAPTCHA_INTFONTSIZE_DESC">
             </field>
             <field
                     name="captcha_intIMGWidth"
-                    type="text"
-                    size="70"
+                    type="number"
+                    min="1"
+                    filter="integer"
                     default="160"
                     label="PLG_CAPTCHA_QLCAPTCHA_INTIMAGEWIDTH_LABEL"
                     description="PLG_CAPTCHA_QLCAPTCHA_INTIMAGEWIDTH_DESC">
             </field>
             <field
                     name="captcha_intIMGHeight"
-                    type="text"
-                    size="70"
+                    type="number"
+                    min="1"
+                    filter="integer"
                     default="70"
                     label="PLG_CAPTCHA_QLCAPTCHA_INTIMAGEHEIGHT_LABEL"
                     description="PLG_CAPTCHA_QLCAPTCHA_INTIMAGEHEIGHT_DESC">
@@ -102,7 +118,6 @@
             <field
                     name="captcha_arrBGColor"
                     type="color"
-                    size="70"
                     default="#ffffff"
                     label="PLG_CAPTCHA_QLCAPTCHA_COLORBG_LABEL"
                     description="PLG_CAPTCHA_QLCAPTCHA_COLORBG_DESC">
@@ -110,17 +125,16 @@
             <field
                     name="captcha_arrBGColorTransparent"
                     type="radio"
-                    class="btn-group"
+                    layout="joomla.form.field.radio.switcher"
                     label="PLG_CAPTCHA_QLCAPTCHA_TRANSPARENT_LABEL"
                     description="PLG_CAPTCHA_QLCAPTCHA_TRANSPARENT_DESC"
                     default="0">
-                <option value="1">JYES</option>
                 <option value="0">JNO</option>
+                <option value="1">JYES</option>
             </field>
             <field
                     name="captcha_arrTextColor"
                     type="color"
-                    size="70"
                     default="#000000"
                     label="PLG_CAPTCHA_QLCAPTCHA_COLORTXT_LABEL"
                     description="PLG_CAPTCHA_QLCAPTCHA_COLORTXT_DESC">
@@ -135,7 +149,7 @@
                     label="PLG_CAPTCHA_QLCAPTCHA_INTFONTANGEL_LABEL"
                     description="PLG_CAPTCHA_QLCAPTCHA_INTFONTANGEL_DESC">
             </field>
-		</fieldset>
-	</fields>
-	</config>
+        </fieldset>
+        </fields>
+    </config>
 </extension>
